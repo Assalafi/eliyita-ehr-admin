@@ -161,4 +161,20 @@ class Facility extends Model
     {
         return $this->hasMany(Ward::class);
     }
+
+    /**
+     * Get patients belonging to this facility
+     */
+    public function patients()
+    {
+        return $this->hasMany(Patient::class);
+    }
+
+    /**
+     * Get encounters belonging to this facility
+     */
+    public function encounters()
+    {
+        return $this->hasMany(Encounter::class);
+    }
 }

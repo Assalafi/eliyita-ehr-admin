@@ -36,6 +36,22 @@ Route::middleware(['auth:staff,web'])->group(function () {
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     
+    // Patient Management
+    Route::prefix('patients')->name('patients.')->group(function () {
+        Route::get('/', [App\Http\Controllers\PatientController::class, 'index'])->name('index');
+        Route::get('/{patient}', [App\Http\Controllers\PatientController::class, 'show'])->name('show');
+        Route::get('/{patient}/edit', [App\Http\Controllers\PatientController::class, 'edit'])->name('edit');
+        Route::put('/{patient}', [App\Http\Controllers\PatientController::class, 'update'])->name('update');
+        Route::delete('/{patient}', [App\Http\Controllers\PatientController::class, 'destroy'])->name('destroy');
+    });
+
+    // Patient ID Cards
+    Route::prefix('patient-id-cards')->name('patient-id-cards.')->group(function () {
+        Route::get('/', [App\Http\Controllers\PatientIdCardController::class, 'index'])->name('index');
+        Route::get('/{patient}/generate', [App\Http\Controllers\PatientIdCardController::class, 'generate'])->name('generate');
+        Route::post('/bulk', [App\Http\Controllers\PatientIdCardController::class, 'generateBulk'])->name('bulk');
+    });
+
     // Facility routes (Protected by permissions)
     Route::prefix('facilities')->name('facilities.')->group(function () {
         Route::get('/', [App\Http\Controllers\FacilityController::class, 'index'])->name('index')->middleware('permission:facility.view,staff');

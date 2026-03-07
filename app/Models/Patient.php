@@ -4,69 +4,79 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 class Patient extends Model
 {
-    use HasFactory;
+    use HasFactory, HasUuids;
 
     protected $fillable = [
         'file_number',
-        'enrollee_number',
-        'enrollee_type',
+        'fullname',
+        'date_of_birth',
+        'gender',
+        'phone',
+        'email',
+        'address',
+        'city',
+        'state',
+        'nin',
+        'photo',
+        'blood_group',
+        'marital_status',
+        'emergency_contact_name',
+        'emergency_contact_phone',
+        'occupation',
+        'facility_id',
+        'registered_by',
     ];
 
     protected $keyType = 'string';
     public $incrementing = false;
 
-    /**
-     * Get the enrollee details based on type
-     */
-    public function getEnrolleeDetailsAttribute()
+    protected $casts = [
+        'date_of_birth' => 'date',
+    ];
+
+    // Relationships
+
+    public function encounters()
     {
-        switch ($this->enrollee_type) {
-            case 'beneficiary':
-                return Beneficiary::where('boschma_no', $this->enrollee_number)->first();
-            case 'spouse':
-                return Spouse::where('boschma_no', $this->enrollee_number)->first();
-            case 'child':
-                return Child::where('boschma_no', $this->enrollee_number)->first();
-            default:
-                return null;
-        }
+        return $this->hasMany(Encounter::class);
     }
 
-    /**
-     * Get full enrollee information with all details
-     */
-    public function getFullInfoAttribute()
+    public function facility()
     {
-        $details = $this->enrolleeDetails;
-        
-        if (!$details) {
-            return null;
-        }
-
-        return [
-            'id' => $this->id,
-            'file_number' => $this->file_number,
-            'enrollee_number' => $this->enrollee_number,
-            'enrollee_type' => $this->enrollee_type,
-            'fullname' => $details->fullname ?? '',
-            'boschma_no' => $this->enrollee_number,
-            'nin' => $details->nin ?? '',
-            'gender' => $details->gender ?? '',
-            'date_of_birth' => $details->date_of_birth ?? '',
-            'phone_no' => $details->phone_no ?? $details->phone ?? '',
-            'email' => $details->email ?? '',
-        ];
+        return $this->belongsTo(Facility::class);
     }
 
-    /**
-     * Scope to search patients
-     */
+    public function registeredBy()
+    {
+        return $this->belongsTo(User::class, 'registered_by');
+    }
+
+    // Accessors
+
+    public function getAgeAttribute()
+    {
+        return $this->date_of_birth ? $this->date_of_birth->age : null;
+    }
+
+    // Scopes
+
     public function scopeSearch($query, $term)
     {
-        return $query->where('enrollee_number', 'LIKE', "%{$term}%")
-                    ->orWhere('file_number', 'LIKE', "%{$term}%");
+        return $query->where(function ($q) use ($term) {
+            $q->where('file_number', 'LIKE', "%{$term}%")
+              ->orWhere('fullname', 'LIKE', "%{$term}%")
+              ->orWhere('phone', 'LIKE', "%{$term}%")
+              ->orWhere('nin', 'LIKE', "%{$term}%")
+              ->orWhere('email', 'LIKE', "%{$term}%");
+        });
+    }
+
+    public function scopeForFacility($query, $facilityId)
+    {
+        return $query->where('facility_id', $facilityId);
     }
 }

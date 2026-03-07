@@ -26,18 +26,15 @@
                         </a>
                     </li>
                 @endcan
-                @can('beneficiary.view')
-                    <!-- Beneficiaries -->
-                    <li class="nav-item @if (request()->routeIs('beneficiaries.index') ||
-                            request()->routeIs('beneficiaries.show') ||
-                            request()->routeIs('beneficiaries.edit') ||
-                            request()->routeIs('beneficiaries.create')) active @endif">
-                        <a class="nav-link" href="{{ route('beneficiaries.index') }}">
-                            <i class="ti-id-badge sidemenu-icon menu-icon text-dark"></i>
-                            <span class="sidemenu-label text-dark">Beneficiaries</span>
-                        </a>
-                    </li>
-                @endcan
+                <!-- Patients -->
+                <li class="nav-item @if (request()->routeIs('patients.index') ||
+                        request()->routeIs('patients.show') ||
+                        request()->routeIs('patients.edit')) active @endif">
+                    <a class="nav-link" href="{{ route('patients.index') }}">
+                        <i class="fe fe-users sidemenu-icon menu-icon text-dark"></i>
+                        <span class="sidemenu-label text-dark">Patients</span>
+                    </a>
+                </li>
                 <!-- Referral System -->
                 @can('referral.view')
                     <li class="nav-item @if (request()->routeIs('referrals.index') ||
@@ -73,58 +70,12 @@
                         </ul>
                     </li>
                 @endcan
-                @can('claim.view')
-                    <!-- Claims -->
-                    <li class="nav-item @if (request()->routeIs('claims.index') ||
-                            request()->routeIs('claims.show') ||
-                            request()->routeIs('claims.edit') ||
-                            request()->routeIs('claims.create') ||
-                            request()->routeIs('claims.facility.list')) active @endif">
-                        <a class="nav-link with-sub" href="javascript:void(0)">
-                            <i class="ti-receipt sidemenu-icon menu-icon text-dark"></i>
-                            <span class="sidemenu-label text-dark">Claims</span>
-                            <i class="angle fe fe-chevron-right text-dark"></i>
-                        </a>
-                        <ul class="nav-sub">
-                            <li class="nav-sub-item">
-                                <a class="nav-sub-link text-dark @if (request()->routeIs('claims.index')) active @endif"
-                                    href="{{ route('claims.index') }}">All Claims</a>
-                            </li>
-                            {{-- <li class="nav-sub-item">
-                                <a class="nav-sub-link text-dark @if (request()->routeIs('claims.create')) active @endif"
-                                    href="{{ route('claims.create') }}">New Claim</a>
-                            </li> --}}
-                        </ul>
-                    </li>
-                @endcan
                 @can('id-card.view')
                     <!-- Generate ID Cards -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('beneficiaries.bulk-id-cards') }}">
-                            <i class="fe fe-download sidemenu-icon menu-icon text-dark"></i>
+                    <li class="nav-item @if (request()->routeIs('patient-id-cards.*')) active @endif">
+                        <a class="nav-link" href="{{ route('patient-id-cards.index') }}">
+                            <i class="fe fe-credit-card sidemenu-icon menu-icon text-dark"></i>
                             <span class="sidemenu-label text-dark">Generate ID Cards</span>
-                        </a>
-                    </li>
-                @endcan
-                @can('contribution.view')
-                    <!-- Civil Servants -->
-                    <li class="nav-item @if (request()->routeIs('civil-servants.index') ||
-                            request()->routeIs('civil-servants.show') ||
-                            request()->routeIs('civil-servants.edit') ||
-                            request()->routeIs('civil-servants.create')) active @endif">
-                        <a class="nav-link" href="{{ route('civil-servants.index') }}">
-                            <i class="ti-id-badge sidemenu-icon menu-icon text-dark"></i>
-                            <span class="sidemenu-label text-dark">Civil Servants</span>
-                        </a>
-                    </li>
-                    <!-- Contributions -->
-                    <li class="nav-item @if (request()->routeIs('contributions.index') ||
-                            request()->routeIs('contributions.show') ||
-                            request()->routeIs('contributions.edit') ||
-                            request()->routeIs('contributions.create')) active @endif">
-                        <a class="nav-link" href="{{ route('contributions.index') }}">
-                            <i class="fe fe-dollar-sign sidemenu-icon menu-icon text-dark"></i>
-                            <span class="sidemenu-label text-dark">Contributions</span>
                         </a>
                     </li>
                 @endcan
@@ -211,10 +162,6 @@
                                         href="{{ route('facility-services.index') }}">Facility Services</a>
                                 </li>
                             @endcan
-                            <li class="nav-sub-item">
-                                <a class="nav-sub-link text-dark @if (request()->routeIs('beneficiary-categories.*')) active @endif"
-                                    href="{{ route('beneficiary-categories.index') }}">Beneficiary Categories</a>
-                            </li>
                             @can('drugs.view')
                                 <li class="nav-sub-item">
                                     <a class="nav-sub-link text-dark @if (request()->routeIs('drugs.index') ||
