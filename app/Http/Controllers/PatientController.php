@@ -95,7 +95,29 @@ class PatientController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('patients/photos', 'public');
+            // Store photo to EHR storage directory
+            $photo = $request->file('photo');
+            $filename = 'patient_' . $patient->id . '_' . time() . '.' . $photo->getClientOriginalExtension();
+            
+            // Path to EHR storage
+            $ehrStoragePath = '/var/www/BornoStateGovernment/eliyita-ehr/storage/app/public/patients/photos';
+            
+            // Create directory if it doesn't exist
+            if (!is_dir($ehrStoragePath)) {
+                mkdir($ehrStoragePath, 0755, true);
+            }
+            
+            // Move file to EHR storage
+            $photo->move($ehrStoragePath, $filename);
+            
+            // Set proper permissions for web access
+            chmod($ehrStoragePath . '/' . $filename, 0644);
+            
+            // Update database with relative path
+            $data['photo'] = 'patients/photos/' . $filename;
+            
+            // Ensure EHR storage has proper ownership
+            exec('chown -R www-data:www-data /var/www/BornoStateGovernment/eliyita-ehr/storage/app/public/patients/photos 2>/dev/null');
         }
 
         $patient->update($data);
