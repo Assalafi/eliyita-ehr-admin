@@ -46,11 +46,27 @@ class PatientIdCardController extends Controller
         $logoBase64 = $this->getAssetBase64(public_path('assets/img/brand/logo.png'));
         $patientPhotoBase64 = null;
 
-        if ($patient->photo) {
-            $photoPath = storage_path('app/public/' . $patient->photo);
-            if (file_exists($photoPath)) {
-                $ext = pathinfo($photoPath, PATHINFO_EXTENSION);
-                $patientPhotoBase64 = 'data:image/' . $ext . ';base64,' . base64_encode(file_get_contents($photoPath));
+        // Use enrolleePhoto accessor to get photo from EHR storage
+        if ($patient->enrolleePhoto) {
+            $photoUrl = $patient->enrolleePhoto;
+            if (!str_starts_with($photoUrl, 'http')) {
+                // Convert relative URL to full path
+                $photoUrl = url($photoUrl);
+            }
+            
+            // Try to get the image from the URL
+            try {
+                $imageData = file_get_contents($photoUrl);
+                if ($imageData !== false) {
+                    // Determine image type from URL or content
+                    $ext = 'jpg'; // Default
+                    if (preg_match('/\.([a-z]+)$/i', $photoUrl, $matches)) {
+                        $ext = strtolower($matches[1]);
+                    }
+                    $patientPhotoBase64 = 'data:image/' . $ext . ';base64,' . base64_encode($imageData);
+                }
+            } catch (\Exception $e) {
+                // If we can't fetch the image, just leave it null
             }
         }
 
@@ -110,11 +126,25 @@ class PatientIdCardController extends Controller
 
         foreach ($patients as $index => $patient) {
             $patientPhotoBase64 = null;
-            if ($patient->photo) {
-                $photoPath = storage_path('app/public/' . $patient->photo);
-                if (file_exists($photoPath)) {
-                    $ext = pathinfo($photoPath, PATHINFO_EXTENSION);
-                    $patientPhotoBase64 = 'data:image/' . $ext . ';base64,' . base64_encode(file_get_contents($photoPath));
+            
+            // Use enrolleePhoto accessor to get photo from EHR storage
+            if ($patient->enrolleePhoto) {
+                $photoUrl = $patient->enrolleePhoto;
+                if (!str_starts_with($photoUrl, 'http')) {
+                    $photoUrl = url($photoUrl);
+                }
+                
+                try {
+                    $imageData = file_get_contents($photoUrl);
+                    if ($imageData !== false) {
+                        $ext = 'jpg';
+                        if (preg_match('/\.([a-z]+)$/i', $photoUrl, $matches)) {
+                            $ext = strtolower($matches[1]);
+                        }
+                        $patientPhotoBase64 = 'data:image/' . $ext . ';base64,' . base64_encode($imageData);
+                    }
+                } catch (\Exception $e) {
+                    // If we can't fetch the image, just leave it null
                 }
             }
 

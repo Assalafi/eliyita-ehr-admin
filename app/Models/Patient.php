@@ -57,6 +57,19 @@ class Patient extends Model
 
     // Accessors
 
+    public function getEnrolleePhotoAttribute()
+    {
+        $photo = $this->photo;
+        if ($photo) {
+            if (str_starts_with($photo, 'http')) {
+                return $photo;
+            }
+            // Point to EHR storage since photos are stored there
+            return asset('storage/' . ltrim($photo, '/'));
+        }
+        return null;
+    }
+
     public function getAgeAttribute()
     {
         return $this->date_of_birth ? $this->date_of_birth->age : null;

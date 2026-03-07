@@ -33,8 +33,8 @@
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm rounded-3 mb-4">
                 <div class="card-body text-center p-4">
-                    @if($patient->photo)
-                        <img src="{{ asset('storage/' . $patient->photo) }}" class="rounded-circle mb-3" style="width:100px;height:100px;object-fit:cover" alt="">
+                    @if($patient->enrolleePhoto)
+                        <img src="{{ $patient->enrolleePhoto }}" class="rounded-circle mb-3" style="width:100px;height:100px;object-fit:cover" alt="Photo of {{ $patient->fullname }}">
                     @else
                         <div class="mx-auto mb-3 rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center" style="width:100px;height:100px">
                             <i class="fe fe-user text-primary" style="font-size:40px"></i>

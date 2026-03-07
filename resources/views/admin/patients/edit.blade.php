@@ -142,8 +142,8 @@
                         <h6 class="fw-semibold mb-0"><i class="fe fe-camera me-2"></i>Photo</h6>
                     </div>
                     <div class="card-body p-4 text-center">
-                        @if($patient->photo)
-                            <img src="{{ asset('storage/' . $patient->photo) }}" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover" alt="">
+                        @if($patient->enrolleePhoto)
+                            <img src="{{ $patient->enrolleePhoto }}" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover" alt="Current photo of {{ $patient->fullname }}">
                         @else
                             <div class="mx-auto mb-3 bg-light rounded-circle d-flex align-items-center justify-content-center" style="width:120px;height:120px">
                                 <i class="fe fe-user text-muted" style="font-size:48px"></i>

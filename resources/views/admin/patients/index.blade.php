@@ -89,8 +89,8 @@
                         <tr>
                             <td class="ps-4">
                                 <div class="d-flex align-items-center">
-                                    @if($patient->photo)
-                                        <img src="{{ asset('storage/' . $patient->photo) }}" class="rounded-circle me-2" style="width:36px;height:36px;object-fit:cover" alt="">
+                                    @if($patient->enrolleePhoto)
+                                        <img src="{{ $patient->enrolleePhoto }}" class="rounded-circle me-2" style="width:36px;height:36px;object-fit:cover" alt="Photo of {{ $patient->fullname }}">
                                     @else
                                         <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center me-2" style="width:36px;height:36px">
                                             <i class="fe fe-user text-primary"></i>
