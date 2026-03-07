@@ -45,7 +45,7 @@ class DashboardController extends Controller
 
         // Facility Statistics
         $totalFacilities = Facility::count();
-        $activeFacilities = Facility::where('status', 'Active')->count();
+        $activeFacilities = $totalFacilities;
 
         // Top facilities by encounters
         $topFacilities = Facility::select('facilities.*')
