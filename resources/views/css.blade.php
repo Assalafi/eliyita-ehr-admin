@@ -8,6 +8,23 @@
 <!-- Favicon -->
 <link rel="icon" href="{{ setting('favicon') ? asset('storage/' . setting('favicon')) : url('assets/img/brand/icon.png') }}" type="image/x-icon" />
 
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url()->current() }}">
+<meta property="og:title" content="{{ setting('system_name', 'Eliyita') }} | {{ setting('admin_subtitle', 'Management Portal') }}">
+<meta property="og:description" content="{{ setting('meta_description', 'Eliyita Health Management System - Comprehensive healthcare administration portal') }}">
+<meta property="og:image" content="{{ setting('share_image') ? asset('storage/' . setting('share_image')) : url('assets/img/brand/logo.png') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="{{ setting('system_name', 'Eliyita') }}">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="{{ url()->current() }}">
+<meta property="twitter:title" content="{{ setting('system_name', 'Eliyita') }} | {{ setting('admin_subtitle', 'Management Portal') }}">
+<meta property="twitter:description" content="{{ setting('meta_description', 'Eliyita Health Management System - Comprehensive healthcare administration portal') }}">
+<meta property="twitter:image" content="{{ setting('share_image') ? asset('storage/' . setting('share_image')) : url('assets/img/brand/logo.png') }}">
+
 <!-- Title -->
 <title>{{ setting('system_name', 'Eliyita') }} | {{ setting('admin_subtitle', 'Management Portal') }}</title>
 
