@@ -64,8 +64,8 @@ class Patient extends Model
             if (str_starts_with($photo, 'http')) {
                 return $photo;
             }
-            // Point to EHR storage since photos are stored there
-            return asset('storage/' . ltrim($photo, '/'));
+            // Point to EHR domain storage since photos are stored there
+            return 'https://eliyita.haighatech.com/storage/' . ltrim($photo, '/');
         }
         return null;
     }
